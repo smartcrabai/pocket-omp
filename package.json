@@ -49,20 +49,21 @@
     "typescript": "npm:@typescript/native-preview@7.0.0-dev.20260707.2"
   },
   "overrides": {
+    "cross-spawn": "7.1.2",
     "node-forge": "1.4.4",
     "sharp": "0.35.5",
     "undici": "7.30.2"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
-    "@cloudflare/vitest-pool-workers": "0.23.0",
+    "@cloudflare/vitest-plugin": "1.10.1",
     "@cloudflare/workers-types": "5.20261128.1",
     "@types/bun": "catalog:",
     "@types/node": "26.6.11",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
     "typescript": "catalog:",
-    "vitest": "4.1.12",
+    "vitest": "5.1.2",
     "wrangler": "4.169.0"
   }
 }
