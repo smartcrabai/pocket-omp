@@ -51,7 +51,8 @@
   "overrides": {
     "node-forge": "1.4.4",
     "sharp": "0.35.5",
-    "undici": "8.14.1"
+    "undici": "8.14.1",
+    "miniflare": { "ws": "8.23.1" }
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
