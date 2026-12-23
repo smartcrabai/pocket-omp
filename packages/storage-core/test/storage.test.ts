@@ -73,13 +73,13 @@ test("encrypted multipart lifecycle enforces quota, chunk hashes, completion, re
   });
   expect(uploadId).toBe("upload-object-1");
   expect(await app.uploadPart(uploadId, 1, ciphertext, hash(ciphertext))).toBe("etag-1");
-  expect(app.uploadPart(uploadId, 1, ciphertext, new Uint8Array(32))).rejects.toMatchObject({
+  await expect(app.uploadPart(uploadId, 1, ciphertext, new Uint8Array(32))).rejects.toMatchObject({
     code: "PART_HASH_MISMATCH",
   });
   await app.complete("object-1", [{ partNumber: 1, etag: "etag-1" }]);
-  expect(app.replicate("object-1", "standby-1")).resolves.toBeUndefined();
+  await expect(app.replicate("object-1", "standby-1")).resolves.toBeUndefined();
   blobs.hash = new Uint8Array(32).fill(2);
-  expect(app.replicate("object-1", "standby-1")).rejects.toMatchObject({
+  await expect(app.replicate("object-1", "standby-1")).rejects.toMatchObject({
     code: "REPLICATION_HASH_MISMATCH",
   });
   expect(await app.expire(2_000n)).toBe(1);

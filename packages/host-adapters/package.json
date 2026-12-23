@@ -7,7 +7,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "typecheck": "tsgo -p tsconfig.json",
+    "typecheck": "bun check --no-script -p tsconfig.json",
     "test": "bun test"
   },
   "dependencies": {
@@ -20,7 +20,6 @@
     "@pocket-omp/session-protocol": "workspace:*"
   },
   "devDependencies": {
-    "@types/bun": "catalog:",
-    "typescript": "catalog:"
+    "@types/bun": "catalog:"
   }
 }

@@ -7,7 +7,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "typecheck": "tsgo -p tsconfig.json",
+    "typecheck": "bun check --no-script -p tsconfig.json",
     "test": "bun test"
   },
   "dependencies": {
@@ -15,7 +15,6 @@
     "jose": "catalog:"
   },
   "devDependencies": {
-    "@types/bun": "catalog:",
-    "typescript": "catalog:"
+    "@types/bun": "catalog:"
   }
 }

@@ -40,10 +40,10 @@ test("secure key store rejects malformed identifiers and secrets", async () => {
     "com.pocket-omp.test",
     () => new MemoryKeyringEntry("x", new Map()),
   );
-  expect(store.put("../escape", new Uint8Array([1]))).rejects.toMatchObject({
+  await expect(store.put("../escape", new Uint8Array([1]))).rejects.toMatchObject({
     code: "INVALID_HANDLE",
   });
-  expect(store.put("valid", new Uint8Array())).rejects.toMatchObject({
+  await expect(store.put("valid", new Uint8Array())).rejects.toMatchObject({
     code: "INVALID_SECRET",
   });
   expect(() => new KeyringSecureKeyStore("service with spaces")).toThrow(
@@ -63,11 +63,11 @@ test("secure key store keeps backend failures distinct from missing secrets", as
       throw new Error("locked");
     },
   }));
-  expect(store.get("valid")).rejects.toMatchObject({ code: "BACKEND_FAILURE" });
-  expect(store.put("valid", new Uint8Array([1]))).rejects.toMatchObject({
+  await expect(store.get("valid")).rejects.toMatchObject({ code: "BACKEND_FAILURE" });
+  await expect(store.put("valid", new Uint8Array([1]))).rejects.toMatchObject({
     code: "BACKEND_FAILURE",
   });
-  expect(store.delete("valid")).rejects.toMatchObject({ code: "BACKEND_FAILURE" });
+  await expect(store.delete("valid")).rejects.toMatchObject({ code: "BACKEND_FAILURE" });
 });
 
 test("secure key store maps keyring v2 null and number[] results", async () => {

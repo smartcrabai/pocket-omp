@@ -123,11 +123,7 @@ export function validateSigningKeyRotation(
 export class SecurityInvariantError extends Error {
   public constructor(
     public readonly code:
-      | "INVALID_KEY"
-      | "INVALID_SUBJECT"
-      | "INVALID_POLICY"
-      | "NO_ACTIVE_KEY"
-      | "OVERLAP_TOO_SHORT",
+      "INVALID_KEY" | "INVALID_SUBJECT" | "INVALID_POLICY" | "NO_ACTIVE_KEY" | "OVERLAP_TOO_SHORT",
     message: string,
   ) {
     super(message);

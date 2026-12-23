@@ -36,7 +36,7 @@ test("appendOutbox allows reusing a messageId once it has been published (matche
 
 test("appendOutbox rejects an empty messageId", async () => {
   const db = store();
-  expect(db.appendOutbox({ messageId: "", encrypted: {} })).rejects.toMatchObject({
+  await expect(db.appendOutbox({ messageId: "", encrypted: {} })).rejects.toMatchObject({
     code: "INVALID_MESSAGE_ID",
   });
 });
@@ -65,10 +65,10 @@ test("pendingOutbox respects the limit boundary", async () => {
 
 test("pendingOutbox rejects invalid limits", async () => {
   const db = store();
-  expect(db.pendingOutbox(0)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
-  expect(db.pendingOutbox(-1)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
-  expect(db.pendingOutbox(1.5)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
-  expect(db.pendingOutbox(1_001)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
+  await expect(db.pendingOutbox(0)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
+  await expect(db.pendingOutbox(-1)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
+  await expect(db.pendingOutbox(1.5)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
+  await expect(db.pendingOutbox(1_001)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
 });
 
 test("markOutboxPublished removes only the published items from pendingOutbox", async () => {
@@ -94,7 +94,7 @@ test("persistInbound detects duplicates both while pending and after being marke
 
 test("persistInbound rejects a non-positive serverSequence", async () => {
   const db = store();
-  expect(
+  await expect(
     db.persistInbound({ messageId: "m1", serverSequence: 0n, encrypted: {} }),
   ).rejects.toMatchObject({ code: "INVALID_SEQUENCE" });
 });
@@ -121,13 +121,15 @@ test("pendingInbound respects the limit boundary and rejects invalid limits", as
     ),
   );
   expect((await db.pendingInbound(2)).map((item) => item.messageId)).toEqual(["m1", "m2"]);
-  expect(db.pendingInbound(0)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
-  expect(db.pendingInbound(1_001)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
+  await expect(db.pendingInbound(0)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
+  await expect(db.pendingInbound(1_001)).rejects.toMatchObject({ code: "INVALID_LIMIT" });
 });
 
 test("appendOutbox rejects a non-object encrypted payload", async () => {
   const db = store();
-  expect(db.appendOutbox({ messageId: "m1", encrypted: "not-an-object" })).rejects.toMatchObject({
+  await expect(
+    db.appendOutbox({ messageId: "m1", encrypted: "not-an-object" }),
+  ).rejects.toMatchObject({
     code: "INVALID_ENVELOPE",
   });
 });

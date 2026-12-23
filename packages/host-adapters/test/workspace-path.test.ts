@@ -25,26 +25,26 @@ afterAll(async () => {
 });
 
 test("workspace validator returns canonical files and directories", async () => {
-  expect(validateWorkspacePath(root, "src")).resolves.toMatchObject({
+  await expect(validateWorkspacePath(root, "src")).resolves.toMatchObject({
     relativePath: "src",
     kind: "directory",
   });
-  expect(validateWorkspacePath(root, "src/index.ts")).resolves.toMatchObject({
+  await expect(validateWorkspacePath(root, "src/index.ts")).resolves.toMatchObject({
     relativePath: join("src", "index.ts"),
     kind: "file",
   });
 });
 
 test("workspace validator rejects traversal, escaped symlinks, git internals, and missing paths", async () => {
-  expect(validateWorkspacePath(root, join(outside, "secret"))).rejects.toMatchObject({
+  await expect(validateWorkspacePath(root, join(outside, "secret"))).rejects.toMatchObject({
     code: "OUTSIDE_WORKSPACE",
   });
-  expect(validateWorkspacePath(root, "escape")).rejects.toMatchObject({
+  await expect(validateWorkspacePath(root, "escape")).rejects.toMatchObject({
     code: "OUTSIDE_WORKSPACE",
   });
-  expect(validateWorkspacePath(root, ".git")).rejects.toMatchObject({ code: "GIT_INTERNAL" });
-  expect(validateWorkspacePath(root, "missing")).rejects.toMatchObject({ code: "NOT_FOUND" });
-  expect(validateWorkspacePath(root, "bad\0path")).rejects.toMatchObject({
+  await expect(validateWorkspacePath(root, ".git")).rejects.toMatchObject({ code: "GIT_INTERNAL" });
+  await expect(validateWorkspacePath(root, "missing")).rejects.toMatchObject({ code: "NOT_FOUND" });
+  await expect(validateWorkspacePath(root, "bad\0path")).rejects.toMatchObject({
     code: "INVALID_PATH",
   });
 });

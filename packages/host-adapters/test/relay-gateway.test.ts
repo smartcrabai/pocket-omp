@@ -140,7 +140,7 @@ test("publish converts outbox items into OutboundEnvelope protos and forwards ac
 test("publish rejects an item whose encrypted payload is not a sealed envelope", async () => {
   const client = new FakeRelayClient();
   const gateway = new RouteRelayGateway({ client, recipientDeviceId: "host-1" });
-  expect(
+  await expect(
     gateway.publish([{ messageId: "m1", encrypted: { not: "an envelope" } }]),
   ).rejects.toBeInstanceOf(RelayGatewayError);
 });

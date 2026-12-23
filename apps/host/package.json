@@ -9,7 +9,7 @@
     "pocket-omp-agent-runtime": "./src/agent-runtime.ts"
   },
   "scripts": {
-    "typecheck": "tsgo -p tsconfig.json"
+    "typecheck": "bun check --no-script -p tsconfig.json"
   },
   "dependencies": {
     "@bufbuild/protobuf": "catalog:",

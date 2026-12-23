@@ -131,7 +131,7 @@ test("subscription ordering and credential adapters enforce security boundaries"
   const passwordHash = await hashCredential(credential);
   expect(await verifyCredential(credential, passwordHash)).toBeTrue();
   expect(await verifyCredential("wrong", passwordHash)).toBeFalse();
-  expect(hashCredential("short")).rejects.toThrow();
+  await expect(hashCredential("short")).rejects.toThrow();
   expect(new SystemClock().nowMs()).toBeGreaterThan(0n);
   expect(new UuidV7Generator().newId()).toMatch(/^[0-9a-f-]{36}$/);
 }, 15_000);
@@ -479,7 +479,7 @@ describe("PostgreSQL control contracts", () => {
       expect(issued.claims.expiresAtSeconds - issued.claims.issuedAtSeconds).toBe(600n);
 
       expect((await devices.get(host.device.deviceId))?.credentialGeneration).toBe(2n);
-      expect(
+      await expect(
         application.issueRelayTicket(account.accountId, host.device.deviceId, [route]),
       ).rejects.toThrow("Device is not authorized");
       expect(accountId(account.accountId)).toBe(account.accountId);
