@@ -3,6 +3,8 @@ Default to using Bun instead of Node.js.
 
 - Use `bun <file>` instead of `node <file>` or `ts-node <file>`
 - Use `bun test` instead of `jest` or `vitest`
+- Use `bun check` instead of `tsc --noEmit`, `bun fmt` instead of `prettier` or `biome`, and `bun lint` instead of `eslint` or `oxlint`
+- `services/control-api` tests run in workerd through Vitest (`@cloudflare/vitest-pool-workers`), and the Detox E2E tests in `apps/mobile/e2e` run on Jest
 - Use `bun build <file.html|file.ts|file.css>` instead of `webpack` or `esbuild`
 - Use `bun install` instead of `npm install` or `yarn install` or `pnpm install`
 - Use `bun run <script>` instead of `npm run <script>` or `yarn run <script>` or `pnpm run <script>`

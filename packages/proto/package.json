@@ -13,14 +13,13 @@
     "./internal/v1": "./src/gen/pocket/omp/internal/v1/internal_pb.ts"
   },
   "scripts": {
-    "typecheck": "tsgo -p tsconfig.json",
+    "typecheck": "bun check --no-script -p tsconfig.json",
     "test": "bun test"
   },
   "dependencies": {
     "@bufbuild/protobuf": "catalog:"
   },
   "devDependencies": {
-    "@types/bun": "catalog:",
-    "typescript": "catalog:"
+    "@types/bun": "catalog:"
   }
 }

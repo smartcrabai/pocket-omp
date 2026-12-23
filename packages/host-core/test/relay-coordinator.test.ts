@@ -104,7 +104,7 @@ test("Host inbox acknowledges only after durable dispatch and resumes pending wo
       delivered.push(id);
     },
   });
-  expect(coordinator.receive(new AbortController().signal)).rejects.toThrow("runtime down");
+  await expect(coordinator.receive(new AbortController().signal)).rejects.toThrow("runtime down");
   expect(relay.acked).toEqual([]);
   expect(store.inbound.size).toBe(1);
   fail = false;

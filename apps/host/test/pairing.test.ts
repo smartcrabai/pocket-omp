@@ -65,8 +65,7 @@ class FakeControlServer {
   private watchCalls = 0;
   private claimAfterCalls = Number.POSITIVE_INFINITY;
   private pendingClaim:
-    | { mobilePublicKey: Uint8Array; routeId: string; mobileDeviceId: string }
-    | undefined;
+    { mobilePublicKey: Uint8Array; routeId: string; mobileDeviceId: string } | undefined;
   private hostCounter = 0;
   private initialState: "awaiting-claim" | "expired" = "awaiting-claim";
 

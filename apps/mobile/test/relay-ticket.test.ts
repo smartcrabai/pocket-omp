@@ -125,9 +125,12 @@ describe("requestRelayTicket", () => {
   });
 
   test("converts a non-2xx response into a RelayTicketRequestError carrying the status", async () => {
-    const fetchStub: RelayTicketFetch = () => jsonResponse(500, { error: "boom" });
     const error = await requestRelayTicket(
-      { fetch: fetchStub, now: () => 0, controlUrl: "https://control.example" },
+      {
+        fetch: () => jsonResponse(500, { error: "boom" }),
+        now: () => 0,
+        controlUrl: "https://control.example",
+      },
       CREDENTIAL,
     ).catch((caught: unknown) => caught);
     if (!(error instanceof RelayTicketRequestError))
@@ -152,10 +155,13 @@ describe("requestRelayTicket", () => {
   );
 
   test("rejects a response missing required fields", async () => {
-    const fetchStub: RelayTicketFetch = () => jsonResponse(200, { ticket: "only-a-ticket" });
     await expect(
       requestRelayTicket(
-        { fetch: fetchStub, now: () => 0, controlUrl: "https://control.example" },
+        {
+          fetch: () => jsonResponse(200, { ticket: "only-a-ticket" }),
+          now: () => 0,
+          controlUrl: "https://control.example",
+        },
         CREDENTIAL,
       ),
     ).rejects.toThrow();

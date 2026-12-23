@@ -4,7 +4,7 @@ Pocket OMPのCloudflare Workers実装です。Relayはrecipient device単位のD
 
 ## 必要なツール
 
-- Bun 1.3.14
+- Bun 1.5.0
 - Buf 1.72以降
 - CloudflareアカウントとWrangler認証
 

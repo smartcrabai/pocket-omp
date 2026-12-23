@@ -278,12 +278,7 @@ export type PermissionPreset =
   | { readonly kind: "unattended"; readonly locallyEnabled: true; readonly expiresAtMs: bigint };
 
 export type WorkspaceOperation =
-  | "read"
-  | "write"
-  | "bash"
-  | "subagent"
-  | "browser"
-  | "git-destructive";
+  "read" | "write" | "bash" | "subagent" | "browser" | "git-destructive";
 
 export type PermissionDecision = "allow" | "require-mobile-approval" | "deny";
 

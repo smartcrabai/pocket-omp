@@ -142,7 +142,7 @@ test("seal produces a fresh, injectable messageId on every call", async () => {
 test("seal rejects an empty recipientDeviceId", async () => {
   const keyStore = await pairedKeyStore();
   const crypto1 = new RouteEnvelopeCrypto({ routeId, keyStore, random: new FixedRandom(1) });
-  expect(crypto1.seal("", new Uint8Array([1]))).rejects.toMatchObject({
+  await expect(crypto1.seal("", new Uint8Array([1]))).rejects.toMatchObject({
     code: "INVALID_RECIPIENT",
   });
 });
@@ -166,7 +166,7 @@ test("open fails when no host device id is stored for the route", async () => {
   const keyStore = new MemoryKeyStore();
   await keyStore.put(`route:${routeId}:pairwise-key`, pairwiseKey);
   const crypto1 = new RouteEnvelopeCrypto({ routeId, keyStore, random: new FixedRandom(1) });
-  expect(crypto1.open(inbound({}))).rejects.toMatchObject({
+  await expect(crypto1.open(inbound({}))).rejects.toMatchObject({
     code: "MISSING_HOST_DEVICE_ID",
   });
 });
@@ -189,7 +189,7 @@ test("open rejects an inbound envelope not addressed to this Host's device id", 
   expect(await receiver.open(inbound(correctlyAddressed.encrypted))).toEqual(new Uint8Array([9]));
 
   const misaddressed = await sender.seal("not-this-host", new Uint8Array([9]));
-  expect(receiver.open(inbound(misaddressed.encrypted))).rejects.toMatchObject({
+  await expect(receiver.open(inbound(misaddressed.encrypted))).rejects.toMatchObject({
     code: "RECIPIENT_MISMATCH",
   });
 });
@@ -197,7 +197,7 @@ test("open rejects an inbound envelope not addressed to this Host's device id", 
 test("open rejects an inbound payload that is not a sealed envelope", async () => {
   const keyStore = await pairedKeyStore();
   const crypto1 = new RouteEnvelopeCrypto({ routeId, keyStore, random: new FixedRandom(1) });
-  expect(crypto1.open(inbound({ not: "an envelope" }))).rejects.toMatchObject({
+  await expect(crypto1.open(inbound({ not: "an envelope" }))).rejects.toMatchObject({
     code: "INVALID_INBOUND_ENVELOPE",
   });
 });

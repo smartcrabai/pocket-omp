@@ -139,10 +139,7 @@ export class KeyringSecureKeyStore implements SecureKeyStore {
 export class SecureKeyStoreError extends Error {
   public constructor(
     public readonly code:
-      | "INVALID_SERVICE"
-      | "INVALID_HANDLE"
-      | "INVALID_SECRET"
-      | "BACKEND_FAILURE",
+      "INVALID_SERVICE" | "INVALID_HANDLE" | "INVALID_SECRET" | "BACKEND_FAILURE",
     message: string,
     options?: ErrorOptions,
   ) {
