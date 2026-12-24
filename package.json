@@ -47,7 +47,9 @@
   "overrides": {
     "node-forge": "1.4.4",
     "sharp": "0.35.5",
-    "undici": "7.30.2"
+    "undici": "7.30.2",
+    "htmlparser2@^10": "12.0.0",
+    "ws@^8": "8.23.4"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "0.23.0",
